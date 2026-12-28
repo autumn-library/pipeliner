@@ -1,0 +1,16 @@
+// Динамический пайплайн: описание из ./pipeline собирается в Jenkinsfile
+// на каждом запуске и тут же исполняется в этом же билде.
+// Аналог связки generate-pipeline + trigger:include:artifact в GitLab.
+
+def generated
+
+// Метка агента, на котором установлен pipeliner
+node('pipeliner') {
+    checkout scm
+    sh 'pipeliner generate jenkins Jenkinsfile.generated'
+    generated = readFile('Jenkinsfile.generated')
+    archiveArtifacts artifacts: 'Jenkinsfile.generated'
+}
+
+// Исполняется после освобождения узла: агентов выбирает сам сгенерированный пайплайн
+evaluate(generated)

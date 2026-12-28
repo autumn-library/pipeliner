@@ -40,8 +40,8 @@ YAML для CI/CD быстро разрастается: десятки джоб
 Тесты.Нуждается.Добавить("build");
 Тесты.Скрипты.Добавить("make test");
 
-Генератор = Поделка.НайтиЖелудь("ГенераторПайплайнаГитлаб");
-Генератор.СформироватьПайплайн(".gitlab-ci.yml");
+Генератор = Поделка.НайтиЖелудь("ГенераторПайплайна");
+Генератор.СформироватьПайплайн("gitlab", ".gitlab-ci.yml");
 ```
 
 Получится:
@@ -80,6 +80,7 @@ opm install pipeliner
 
 ```sh
 pipeliner gitlab pipeline.yml
+pipeliner generate jenkins Jenkinsfile
 ```
 
 Подробности в разделе [CLI](cli.md).
@@ -91,6 +92,7 @@ pipeliner gitlab pipeline.yml
 - [Описание пайплайна](pipeline-description.md)
 - [Стадии и .pre/.post](stages.md)
 - [CLI](cli.md)
+- [Jenkins](jenkins.md)
 
 ## Обратная связь
 

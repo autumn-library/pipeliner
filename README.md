@@ -4,6 +4,7 @@
 Поддерживаемые ci\cd инструменты:
 
 - GitLab
+- Jenkins (декларативный Jenkinsfile)
 
 [Документация](https://autumn-library.github.io/pipeliner)
 
